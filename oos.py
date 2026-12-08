@@ -171,3 +171,14 @@ if __name__=='__main__':
     for x in info['recs']:
         if x['dr'] and x['cycle']%2==0: cyc[x['cycle']].append(x['e'])
     print('  mean signed error by cycle:',' '.join('%d %s'%(c,fmt(st.mean(v),1)) for c,v in sorted(cyc.items())))
+    # Calibration of the pooled out-of-sample predictions (Section 5.6): n_T-weighted mean of each predictor, squared
+    # level bias against the realised R_T, and the weighted slope of realised R_T on the prediction.
+    print('\n== Calibration of pooled predictions (n_T-weighted): mean, squared level bias, slope of realised R_T on prediction ==')
+    yv=np.array([p['R'] for p in allp]); wv=np.array([p['nT'] for p in allp],float); my=(wv*yv).sum()/wv.sum()
+    print('outcome mean %.3f'%my)
+    cal={}
+    for m in ['pgs_est','pgs_hand','prior_est','unshrunk','const']:
+        xv=np.array([p[m] for p in allp]); mx=(wv*xv).sum()/wv.sum()
+        sl=(wv*(xv-mx)*(yv-my)).sum()/(wv*(xv-mx)**2).sum(); cal[m]=(mx,sl)
+        print(m,'mean %.3f bias^2 %.3f slope %.3f'%(mx,(my-mx)**2,sl))
+    print('pgs_est: slope %.2f; mean gap (outcome mean minus prediction mean) %.2f'%(cal['pgs_est'][1],my-cal['pgs_est'][0]))

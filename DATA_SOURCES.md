@@ -11,7 +11,7 @@ Each data file keeps the license of its source. If you reuse a file, credit its 
 | Wikipedia | `d24/gov_res.json` (2024 gubernatorial results, from the article "2024 United States gubernatorial elections"); a few 2026 polls in `data/polls.json` (`source` = `wikipedia`) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Wikipedia contributors, <https://en.wikipedia.org/wiki/2024_United_States_gubernatorial_elections> |
 | MIT Election Data and Science Lab | `d24/pres_res.csv` (U.S. President 1976–2024, doi:10.7910/DVN/42MVDX), `d24/sen_res.csv` (U.S. Senate 1976–2024, doi:10.7910/DVN/PEJ5QU), `d24/house_res.tab` (U.S. House 1976–2024, doi:10.7910/DVN/IG0UN2) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | MIT Election Data and Science Lab, Harvard Dataverse |
 | civicAPI | 2026 called results (`aL`, `aR`) in `polls26.json`, and the full race results in `data/race_results.json` | Use with attribution required | civicAPI, <https://civicapi.org> |
-| Polltracker | `data/pollsters.json`, `ourids.json`, `same.json`, `n538.json`, the pollster alias table in `match.py`, the running averages (`avgM`, `avgN`) in `polls26.json` | Same license as the code (not yet chosen) | Polltracker |
+| Polltracker | `data/pollsters.json`, `ourids.json`, `same.json`, `n538.json`, the pollster alias table in `match.py`, the running averages (`avgM`, `avgN`) in `polls26.json` | MIT License, the same as the code (see `LICENSE`) | Polltracker |
 
 ## Method credit
 
